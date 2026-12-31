@@ -473,7 +473,8 @@ function Widgets:Sparkline(parent)
 		end
 		local pts = self.points
 		local w, h = self:GetWidth(), self:GetHeight()
-		if not pts or #pts < 2 or w <= 0 or h <= 0 then
+		-- In combat a tooltip's size can be secret: skip drawing rather than compare it.
+		if not pts or #pts < 2 or ns.Compat.IsSecret(w) or ns.Compat.IsSecret(h) or w <= 0 or h <= 0 then
 			return
 		end
 		local minX, maxX = pts[1][1], pts[#pts][1]

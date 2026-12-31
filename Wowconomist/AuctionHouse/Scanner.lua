@@ -203,7 +203,7 @@ function Scanner:MergeFull(agg, listings)
 	end
 	local seen = time()
 	local PriceDB = ns.PriceDB
-	PriceDB:Store().sellers = nil -- seller counts from 0.4.0 test builds
+	PriceDB:Store().sellers = nil -- seller counts saved by 0.4.0
 	Compat.Budgeted(1, #ids, function(k)
 		local itemID = ids[k]
 		local a = agg[itemID]

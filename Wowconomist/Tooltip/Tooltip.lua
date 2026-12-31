@@ -182,6 +182,10 @@ function Tooltip:AddSparkline(tooltip, itemID)
 	end
 	local name = tooltip:GetName()
 	tooltip:AddDoubleLine(L["Last 30 days"], Money.Format(lo) .. " - " .. Money.Format(hi), LABEL_R, LABEL_G, LABEL_B, 1, 1, 1)
+	-- No chart in combat: tooltip sizes and positions can be secret there.
+	if InCombatLockdown and InCombatLockdown() then
+		return
+	end
 	tooltip:AddLine(" ")
 	tooltip:AddLine(" ")
 	local first = _G[name .. "TextLeft" .. (tooltip:NumLines() - 1)]
