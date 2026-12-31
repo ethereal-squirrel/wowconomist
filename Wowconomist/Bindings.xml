@@ -1,0 +1,5 @@
+<Bindings>
+	<Binding name="WOWCONOMIST_ACTION" header="WOWCONOMIST" category="ADDONS">
+		WowconomistAction()
+	</Binding>
+</Bindings>

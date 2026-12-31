@@ -1,0 +1,74 @@
+## Interface: 16001
+## Title: Wowconomist
+## Notes: Economy companion for WoW Forever: auction prices, posting and buying tools, crafting profit, gold ledger and net worth, inventory across characters, earnings and farming sessions, guild price sharing.
+## Version: 0.4.0
+## SavedVariables: WowconomistDB
+## IconTexture: Interface\Icons\INV_Misc_Coin_02
+## Author: Ethereal Squirrel
+## X-License: GPL-3.0-or-later
+## X-Category: Auction/Economy
+
+embeds.xml
+
+Core\Compat.lua
+Core\Locale.lua
+Core\Money.lua
+Core\Log.lua
+Core\DB.lua
+Core\Init.lua
+
+Pricing\Stats.lua
+Pricing\History.lua
+Pricing\PriceDB.lua
+Pricing\Value.lua
+
+AuctionHouse\Scanner.lua
+AuctionHouse\Search.lua
+AuctionHouse\ActionQueue.lua
+AuctionHouse\Rules.lua
+AuctionHouse\Selling.lua
+AuctionHouse\Buying.lua
+AuctionHouse\Deals.lua
+Tooltip\Tooltip.lua
+
+Ledger\Ledger.lua
+Ledger\Goals.lua
+Earnings\Earnings.lua
+Earnings\Sessions.lua
+Core\Condense.lua
+Mail\Mailbox.lua
+Merchant\Vendor.lua
+
+Crafting\RecipeDB.lua
+Crafting\Cost.lua
+Crafting\SellThrough.lua
+Crafting\Disenchant.lua
+Crafting\Queue.lua
+
+Inventory\Inventory.lua
+Sync\Sync.lua
+Core\Export.lua
+
+UI\Skin.lua
+UI\ServerType.lua
+UI\Widgets.lua
+UI\MainFrame.lua
+UI\Tabs\Prices.lua
+UI\Tabs\Selling.lua
+UI\Tabs\Buying.lua
+UI\Tabs\Crafting.lua
+UI\Tabs\Gold.lua
+UI\Tabs\Inventory.lua
+UI\Tabs\Earnings.lua
+UI\Tabs\Settings.lua
+UI\GoalsFrame.lua
+UI\HUD.lua
+UI\Minimap.lua
+UI\AHPanel.lua
+UI\ProfessionPanel.lua
+
+Diagnostics\Report.lua
+Diagnostics\Static.lua
+Diagnostics\Recipes.lua
+Diagnostics\ReportFrame.lua
+Diagnostics\Diagnostics.lua
