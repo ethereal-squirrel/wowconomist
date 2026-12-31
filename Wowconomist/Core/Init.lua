@@ -83,7 +83,7 @@ local HELP = {
 	"/wc inventory - open the Inventory tab (items and net worth across characters)",
 	"/wc goals - savings goals",
 	"/wc export [prices|ledger|earnings|sessions|inventory] - copy data as CSV or text",
-	"/wc sync - guild price sharing status",
+	"/wc sync [send] - guild price sharing status; send shares your prices with the guild now",
 	"/wc settings - open settings",
 	"/wc selftest - capability report (diagnostics)",
 	"/wc recipes [from to] - recipe data probe / harvester",
@@ -138,7 +138,7 @@ function WC:RunSlash(input)
 	elseif cmd == "export" then
 		ns.Export:Slash(rest)
 	elseif cmd == "sync" then
-		ns.Sync:Slash()
+		ns.Sync:Slash(rest)
 	elseif cmd == "settings" or cmd == "config" then
 		ns.MainFrame:Open("Settings")
 	elseif cmd == "selftest" then

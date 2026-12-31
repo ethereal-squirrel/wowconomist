@@ -178,6 +178,11 @@ function Sync:Answer(since, to)
 			t:Cancel()
 			self.sending = nil
 			self.lastSent = { to = to, n = st.n, at = time() }
+			if to then
+				ns.WC:Print(string.format(ns.L["Sent %d prices to the guild (asked for by %s)."], st.n, to))
+			else
+				ns.WC:Print(string.format(ns.L["Sent %d prices to the guild."], st.n))
+			end
 			ns.WC:SendMessage("WC_SYNC")
 		end
 	end)
@@ -239,8 +244,16 @@ function Sync:StatusText()
 		return string.format(L["Guild: receiving prices from %s (%d of %d)"], self.receiving.from, self.receiving.got, self.receiving.parts)
 	elseif self.sending then
 		return string.format(L["Guild: sending %d prices (%d of %d)"], self.sending.n, self.sending.part, self.sending.parts)
-	elseif self.lastReceived then
-		return string.format(L["Guild: %d newer prices from %s, %s ago"], self.lastReceived.n, self.lastReceived.from, ns.Value.Age(time() - self.lastReceived.at))
+	end
+	local lines = {}
+	if self.lastReceived then
+		lines[#lines + 1] = string.format(L["Guild: %d newer prices from %s, %s ago"], self.lastReceived.n, self.lastReceived.from, ns.Value.Age(time() - self.lastReceived.at))
+	end
+	if self.lastSent then
+		lines[#lines + 1] = string.format(L["Guild: sent %d prices, %s ago"], self.lastSent.n, ns.Value.Age(time() - self.lastSent.at))
+	end
+	if #lines > 0 then
+		return table.concat(lines, ". ")
 	end
 	return L["Guild sharing on: nobody has sent fresher prices yet."]
 end
@@ -269,7 +282,36 @@ function Sync:Enable()
 end
 
 -- /wc sync: status, and tell the guild how fresh our prices are.
-function Sync:Slash()
+-- Share every price from the last week with the guild now, without waiting to be asked.
+-- Members keep only prices newer than their own, as with any other answer.
+function Sync:Push()
+	local L = ns.L
+	if not self:Enabled() then
+		ns.WC:Print(self:StatusText())
+	elseif ns.DB:NeedsServerType() then
+		ns.WC:Print(L["Pick this character's server type first."])
+	elseif paused() then
+		ns.WC:Print(L["Guild sharing waits until you are out of combat and out of instances."])
+	elseif self.sending then
+		ns.WC:Print(self:StatusText())
+	else
+		local n = #Sync.Select(ns.DB:Realm().prices, 0, time())
+		if n == 0 then
+			ns.WC:Print(L["No prices from the last 7 days to share. Run a full scan first."])
+			return
+		end
+		self.lastAnswer = time()
+		self:Answer(0, nil)
+		ns.WC:Print(string.format(L["Sending %d prices to the guild in %d parts (about %d seconds)."],
+			n, math.ceil(n / Sync.CHUNK), math.ceil(n / Sync.CHUNK) * Sync.SEND_GAP))
+	end
+end
+
+-- /wc sync [send]
+function Sync:Slash(rest)
+	if (rest or ""):lower() == "send" then
+		return self:Push()
+	end
 	ns.WC:Print(self:StatusText())
 	if self:Enabled() then
 		self:Hello()
